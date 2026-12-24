@@ -75,3 +75,23 @@ class ColorPickerTest(GraphicUnitTest):
         # Set with alpha
         color_picker.set_color((0.5, 0.6, 0.7, 0.8))
         self.assertEqual(color_picker.color, [0.5, 0.6, 0.7, 0.8])
+
+    def test_set_hsv(self):
+        color_picker = ColorPicker(color=(1, 1, 1, 0.5))
+        # Let the updates scheduled by the sliders and inputs finish, hsv
+        # can't be set while they are pending.
+        self.advance_frames(5)
+
+        # Green. The alpha is not part of hsv and is kept.
+        color_picker.hsv = (1 / 3, 1, 1)
+        self.assertEqual(color_picker.color[:3], [0, 1, 0])
+        self.assertAlmostEqual(color_picker.color[3], 0.5, delta=1 / 255)
+
+        # Still the same color after the sliders and inputs are updated
+        self.advance_frames(5)
+        self.assertEqual(color_picker.color[:3], [0, 1, 0])
+        self.assertEqual(color_picker.hsv, (1 / 3, 1, 1))
+
+    def test_set_hsv_from_constructor(self):
+        color_picker = ColorPicker(hsv=(0, 1, 1))
+        self.assertEqual(color_picker.color, [1, 0, 0, 1])

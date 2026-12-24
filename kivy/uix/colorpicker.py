@@ -474,7 +474,7 @@ class ColorPicker(RelativeLayout):
     def _set_hsv(self, value):
         if self._updating_clr:
             return
-        self.set_color(value)
+        self.set_color(hsv_to_rgb(*value))
 
     hsv = AliasProperty(_get_hsv, _set_hsv, bind=('color', ))
     '''The :attr:`hsv` holds the color currently selected in hsv format.
